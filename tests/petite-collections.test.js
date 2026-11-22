@@ -7,6 +7,7 @@ const root = path.resolve(__dirname, '..');
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 const index = read('index.html');
 const horns = read('horns-1973.html');
+const outdoors = read('outdoors-1987.html');
 
 const permanentLinks = [
   '/cornell.html',
@@ -35,7 +36,7 @@ test('homepage keeps all permanent collections distinct and adds Petite Collecti
   assert.match(index, /LES PETITES COLLECTIONS/);
   assert.match(index, /href="\/horns-1973\.html"/);
   assert.match(index, /8 shows · September 1973/);
-  assert.match(index, /NEW PETITE COLLECTIONS COMING SOON\./);
+  assert.match(index, /MORE PETITE COLLECTIONS COMING SOON\./);
   assert.match(index, /Permanent-collection J-cards are photographed\. Petite Collections include a landscape card for each show\./);
 });
 
@@ -62,7 +63,7 @@ test('invented collector frame is disclosed and makes no ownership or photograph
 });
 
 test('local links and assets on changed pages resolve in the prepared site', () => {
-  for (const [file, html] of [['index.html', index], ['horns-1973.html', horns]]) {
+  for (const [file, html] of [['index.html', index], ['horns-1973.html', horns], ['outdoors-1987.html', outdoors], ['collections.html', read('collections.html')], ['about.html', read('about.html')]]) {
     const references = [...html.matchAll(/(?:href|src)="([^"]+)"/g)].map((match) => match[1]);
     for (const reference of references) {
       if (/^(?:https?:|data:|#)/.test(reference)) continue;
@@ -72,4 +73,16 @@ test('local links and assets on changed pages resolve in the prepared site', () 
       assert.ok(fs.existsSync(target), `${file}: ${reference} resolves`);
     }
   }
+});
+
+test('Outdoors is a second Petite, separate from permanent counts, with exact dated map assets', () => {
+  assert.match(index, /href="\/outdoors-1987\.html"/);
+  assert.match(index, /9 shows · August 1987/);
+  assert.match(index, /Two Petite Collections · 17 shows · 187 shows in the version 1\.12 catalog/);
+  assert.match(index, /≈558[\s\S]*HOURS OF MUSIC IN 1\.12/);
+  const dates = [11, 12, 13, 15, 16, 18, 20, 22, 23].map(day => '1987-08-' + day);
+  assert.deepEqual([...outdoors.matchAll(/datetime="([^"]+)"/g)].map(m => m[1]), dates);
+  assert.deepEqual([...outdoors.matchAll(/data-card="([^"]+)"/g)].map(m => m[1]), dates.map(date => `jcards/outdoors-1987/${date}.webp`));
+  assert.match(outdoors, /part of XLIIs 1\.12/);
+  assert.match(outdoors, /lightbox\.showModal\(\)/);
 });

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Outdoors ’87 — XLIIs</title>
+<meta name="description" content="Outdoors ’87: nine Grateful Dead shows at open-air venues in August 1987, from Red Rocks to Mountain Aire.">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0a0a14;
+    color: #33ff33;
+    font-family: 'VT323', monospace;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.15) 2px, rgba(0,0,0,0.15) 4px);
+    pointer-events: none;
+    z-index: 1000;
+  }
+  @keyframes flicker {
+    0%, 100% { opacity: 1; }
+    92% { opacity: 1; }
+    93% { opacity: 0.96; }
+    94% { opacity: 1; }
+  }
+  body { animation: flicker 4s infinite; }
+
+  nav {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    padding: 20px 24px;
+    font-size: 16px;
+    letter-spacing: 2px;
+  }
+  nav a { color: #1a6a1a; text-decoration: none; transition: color 0.2s; }
+  nav a:hover, nav a:focus-visible { color: #33ff33; }
+
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 20px 24px 40px;
+  }
+  .back {
+    display: inline-block;
+    font-size: 16px;
+    color: #1a6a1a;
+    text-decoration: none;
+    letter-spacing: 1px;
+    margin-bottom: 24px;
+    transition: color 0.2s;
+  }
+  .back:hover, .back:focus-visible { color: #33ff33; }
+  .back::before { content: '← '; }
+
+  .artwork-frame {
+    max-width: 520px;
+    margin: 0 auto 28px;
+    border: 1px solid rgba(174, 60, 48, 0.42);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #e8dfcf;
+  }
+  .artwork { width: 100%; display: block; }
+  .collection-title {
+    font-size: 36px;
+    letter-spacing: 3px;
+    text-shadow: 0 0 12px rgba(51, 255, 51, 0.4);
+    margin-bottom: 6px;
+  }
+  .collection-meta {
+    font-size: 18px;
+    color: #1a8a1a;
+    letter-spacing: 2px;
+    margin-bottom: 28px;
+  }
+  .petite-label {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: #b84d40;
+    font-size: 14px;
+    letter-spacing: 3px;
+  }
+
+  .section-label {
+    font-size: 14px;
+    color: #1a6a1a;
+    letter-spacing: 3px;
+    margin: 36px 0 14px;
+    text-transform: uppercase;
+    position: relative;
+    padding-left: 18px;
+  }
+  .section-label::before { content: '>'; position: absolute; left: 0; }
+  .collector-identity { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+  .collector-flag { font-size: 22px; line-height: 1; }
+  .collector-name { font-size: 24px; color: #33ff33; letter-spacing: 1px; }
+  .collector-location { font-size: 17px; color: #1a8a1a; margin-bottom: 14px; }
+  .fiction-note {
+    font-size: 15px;
+    color: #176f17;
+    line-height: 1.45;
+    margin-bottom: 12px;
+    padding-left: 12px;
+    border-left: 2px solid rgba(51, 255, 51, 0.15);
+  }
+  .bio, .music-context {
+    font-size: 19px;
+    color: #22bb22;
+    line-height: 1.65;
+    margin-bottom: 20px;
+  }
+  .music-context { color: #1e9e1e; }
+  .music-context + .music-context { margin-top: -6px; }
+  .pick {
+    border: 1px solid rgba(51, 255, 51, 0.1);
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin-bottom: 20px;
+    background: rgba(51, 255, 51, 0.01);
+  }
+  .pick-label { font-size: 14px; color: #1a6a1a; letter-spacing: 2px; margin-bottom: 8px; }
+  .pick-quote { font-size: 19px; color: #1a8a1a; line-height: 1.55; font-style: italic; }
+
+  .jcard-note { font-size: 18px; color: #1e9e1e; margin-bottom: 8px; line-height: 1.5; }
+  .jcard-row { display: flex; gap: 8px; margin: 12px 0 24px; overflow-x: auto; padding-bottom: 8px; }
+  .jcard-thumb {
+    flex: 0 0 auto;
+    width: 140px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: transform 0.2s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  }
+  .jcard-thumb:hover, .jcard-thumb:focus-visible { transform: scale(1.05); }
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    padding: 24px;
+    background: rgba(0,0,0,0.92);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+  }
+  .lightbox.visible { display: flex; }
+  .lightbox img { max-height: 85vh; max-width: 90vw; border-radius: 8px; }
+
+  .shows-list { margin-top: 12px; }
+  .show-row {
+    font-size: 17px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(51, 255, 51, 0.05);
+    display: flex;
+    gap: 12px;
+  }
+  .show-row:last-child { border-bottom: none; }
+  .show-date { color: #33ff33; white-space: nowrap; min-width: 110px; }
+  .show-venue { color: #1a8a1a; }
+  .page-cta {
+    text-align: center;
+    margin: 40px 0 20px;
+    padding: 24px;
+    border: 1px solid rgba(51, 255, 51, 0.12);
+    border-radius: 10px;
+  }
+  .page-cta p { font-size: 20px; color: #22bb22; margin-bottom: 16px; }
+  .badge-link { display: inline-block; transition: transform 0.2s; }
+  .badge-link:hover { transform: scale(1.05); }
+  .badge-link img { height: 48px; }
+  footer {
+    padding-top: 24px;
+    margin-top: 40px;
+    border-top: 1px solid rgba(51, 255, 51, 0.15);
+    font-size: 16px;
+    color: #1a7a1a;
+    text-align: center;
+  }
+  footer a { color: #1a7a1a; text-decoration: none; margin: 0 12px; }
+  footer a:hover, footer a:focus-visible { color: #33ff33; }
+
+  @media (max-width: 480px) {
+    .container { padding: 16px 20px 32px; }
+    .collection-title { font-size: 28px; }
+    .bio, .music-context { font-size: 17px; }
+    .show-row { font-size: 15px; flex-direction: column; gap: 0; }
+    .show-date { min-width: auto; }
+    nav { gap: 10px; font-size: 12px; flex-wrap: wrap; justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    body, .jcard-thumb { animation: none; transition: none; }
+  }
+
+  .artwork-frame { width:100%; max-width:420px; }
+  .artwork-frame .artwork { display:block; width:100%; height:auto; }
+  .jcard-open { flex:0 0 auto; border:0; background:none; padding:0; margin:0; color:inherit; cursor:pointer; }
+  .jcard-open:focus-visible { outline: 2px solid #3f3; outline-offset: 3px; }
+  .jcard-thumb { display:block; width:140px; height:auto; }
+  dialog.lightbox { max-width:none; max-height:none; width:100%; height:100%; border:0; margin:0; }
+  dialog.lightbox[open] { display:flex; }
+  dialog.lightbox img { width:min(90vw, 1080px); height:auto; max-height:85vh; object-fit:contain; }
+  .lightbox-close { position:absolute; top:16px; right:16px; border:1px solid #3f3; padding:8px 14px; color:#3f3; background:#050a05; font:inherit; cursor:pointer; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/">HOME</a> <span style="color:#1a3a1a;">|</span> <a href="/app.html">APP</a> <span style="color:#1a3a1a;">|</span> <a href="/#collections">COLLECTIONS</a> <span style="color:#1a3a1a;">|</span> <a href="/artist.html">ARTIST</a> <span style="color:#1a3a1a;">|</span> <a href="/about.html">ABOUT</a> <span style="color:#1a3a1a;">|</span> <a href="/contact.html">CONTACT</a>
+</nav>
+
+<main class="container">
+  <a href="/#collections" class="back">All Collections</a>
+  <div class="artwork-frame">
+    <img src="collection-artwork/outdoors-1987-open-knives.png" alt="Open pocketknives stamped in rust red" class="artwork" width="1254" height="1254">
+  </div>
+  <div class="petite-label">LES PETITES COLLECTIONS</div>
+  <h1 class="collection-title">OUTDOORS ’87</h1>
+  <div class="collection-meta">9 shows · August 1987</div>
+  <div class="section-label">The Music</div>
+  <p class="music-context">From August 11 to 23, 1987, the Grateful Dead played nine shows outdoors. It was their last run at Red Rocks, followed by two nights in Telluride, stops at Arizona’s Compton Terrace and Utah’s ParkWest, and a weekend at California’s Mountain Aire festival.</p>
+  <div class="section-label">The J-Cards</div>
+  <p class="jcard-note">Nine cassette cards with maps of the venue areas, redrawn from historic U.S. Geological Survey topographic sheets.</p>
+  <div class="jcard-row" aria-label="Outdoors ’87 J-cards">
+    <button type="button" class="jcard-open" data-card="jcards/outdoors-1987/1987-08-11.webp" aria-label="Open August 11, 1987 J-card"><img src="jcards/outdoors-1987/1987-08-11.webp" alt="Red Rocks Amphitheatre, Morrison, CO · August 11, 1987" class="jcard-thumb" width="1808" height="816" loading="lazy"></button>
+    <button type="button" class="jcard-open" data-card="jcards/outdoors-1987/1987-08-12.webp" aria-label="Open August 12, 1987 J-card"><img src="jcards/outdoors-1987/1987-08-12.webp" alt="Red Rocks Amphitheatre, Morrison, CO · August 12, 1987" class="jcard-thumb" width="1808" height="816" loading="lazy"></button>
+    <button type="button" class="jcard-open" data-card="jcards/outdoors-1987/1987-08-13.webp" aria-label="Open August 13, 1987 J-card"><img src="jcards/outdoors-1987/1987-08-13.webp" alt="Red Rocks Amphitheatre, Morrison, CO · August 13, 1987" class="jcard-thumb" width="1808" height="816" loading="lazy"></button>
+    <button type="button" class="jcard-open" data-card="jcards/outdoors-1987/1987-08-15.webp" aria-label="Open August 15, 1987 J-card"><img src="jcards/outdoors-1987/1987-08-15.webp" alt="Town Park, Telluride, CO · August 15, 1987" class="jcard-thumb" width="1808" height="816" loading="lazy"></button>
+    <button type="button" class="jcard-open" data-card="jcards/outdoors-1987/1987-08-16.webp" aria-label="Open August 16, 1987 J-card"><img src="jcards/outdoors-1987/1987-08-16.webp" alt="Town Park, Telluride, CO · August 16, 1987" class="jcard-thumb" width="1808" height="816" loading="lazy"></button>
+    <button type="button" class="jcard-open" data-card="jcards/outdoors-1987/1987-08-18.webp" aria-label="Open August 18, 1987 J-card"><img src="jcards/outdoors-1987/1987-08-18.webp" alt="Compton Terrace Amphitheatre, Chandler, AZ · August 18, 1987" class="jcard-thumb" width="1808" height="816" loading="lazy"></button>
+    <button type="button" class="jcard-open" data-card="jcards/outdoors-1987/1987-08-20.webp" aria-label="Open August 20, 1987 J-card"><img src="jcards/outdoors-1987/1987-08-20.webp" alt="ParkWest Ski Resort, Park City, UT · August 20, 1987" class="jcard-thumb" width="1808" height="816" loading="lazy"></button>
+    <button type="button" class="jcard-open" data-card="jcards/outdoors-1987/1987-08-22.webp" aria-label="Open August 22, 1987 J-card"><img src="jcards/outdoors-1987/1987-08-22.webp" alt="Calaveras County Fairgrounds, Angels Camp, CA · August 22, 1987" class="jcard-thumb" width="1808" height="816" loading="lazy"></button>
+    <button type="button" class="jcard-open" data-card="jcards/outdoors-1987/1987-08-23.webp" aria-label="Open August 23, 1987 J-card"><img src="jcards/outdoors-1987/1987-08-23.webp" alt="Calaveras County Fairgrounds, Angels Camp, CA · August 23, 1987" class="jcard-thumb" width="1808" height="816" loading="lazy"></button>
+  </div>
+  <div class="section-label">The Shows</div>
+  <div class="shows-list">
+    <div class="show-row"><time class="show-date" datetime="1987-08-11">Aug 11, 1987</time> <span class="show-venue">Red Rocks Amphitheatre, Morrison, CO</span></div>
+    <div class="show-row"><time class="show-date" datetime="1987-08-12">Aug 12, 1987</time> <span class="show-venue">Red Rocks Amphitheatre, Morrison, CO</span></div>
+    <div class="show-row"><time class="show-date" datetime="1987-08-13">Aug 13, 1987</time> <span class="show-venue">Red Rocks Amphitheatre, Morrison, CO</span></div>
+    <div class="show-row"><time class="show-date" datetime="1987-08-15">Aug 15, 1987</time> <span class="show-venue">Town Park, Telluride, CO</span></div>
+    <div class="show-row"><time class="show-date" datetime="1987-08-16">Aug 16, 1987</time> <span class="show-venue">Town Park, Telluride, CO</span></div>
+    <div class="show-row"><time class="show-date" datetime="1987-08-18">Aug 18, 1987</time> <span class="show-venue">Compton Terrace Amphitheatre, Chandler, AZ</span></div>
+    <div class="show-row"><time class="show-date" datetime="1987-08-20">Aug 20, 1987</time> <span class="show-venue">ParkWest Ski Resort, Park City, UT</span></div>
+    <div class="show-row"><time class="show-date" datetime="1987-08-22">Aug 22, 1987</time> <span class="show-venue">Calaveras County Fairgrounds, Angels Camp, CA</span></div>
+    <div class="show-row"><time class="show-date" datetime="1987-08-23">Aug 23, 1987</time> <span class="show-venue">Calaveras County Fairgrounds, Angels Camp, CA</span></div>
+  </div>
+  <div class="page-cta">
+    <p>Outdoors ’87 is part of XLIIs 1.12. Preview all nine J-cards here.</p>
+    <a href="https://apps.apple.com/app/xliis/id6761192003" class="badge-link">
+      <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download XLIIs on the App Store">
+    </a>
+  </div>
+  <footer>
+    <a href="/app.html">App</a>
+    <a href="/#collections">Collections</a>
+    <a href="/about.html">About</a>
+    <a href="/privacy.html">Privacy</a>
+    <a href="/contact.html">Contact</a>
+  </footer>
+</main>
+<dialog class="lightbox" id="lightbox" aria-label="Full-size J-card">
+  <button class="lightbox-close" type="button" autofocus>Close</button>
+  <img id="lightbox-img" alt="">
+</dialog>
+<script>
+const lightbox = document.getElementById('lightbox');
+const image = document.getElementById('lightbox-img');
+document.querySelectorAll('[data-card]').forEach(button => button.addEventListener('click', () => {
+  image.src = button.dataset.card;
+  image.alt = button.querySelector('img').alt;
+  lightbox.showModal();
+}));
+lightbox.addEventListener('click', e => {
+  if (e.target === lightbox || e.target.closest('.lightbox-close')) lightbox.close();
+});
+</script>
+</body>
+</html>
