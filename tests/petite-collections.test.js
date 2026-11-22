@@ -30,8 +30,8 @@ const jCards = [
 test('homepage keeps all permanent collections distinct and adds Petite Collections', () => {
   for (const link of permanentLinks) assert.match(index, new RegExp(`href="${link.replace('.', '\\.')}"`));
   assert.match(index, /THE PERMANENT COLLECTIONS/);
-  assert.match(index, /170 shows/);
-  assert.match(index, /170[\s\S]*PERMANENT SHOWS/);
+  assert.match(index, /167 shows/);
+  assert.match(index, /167[\s\S]*PERMANENT SHOWS/);
   assert.match(index, /FOUR[\s\S]*PERMANENT COLLECTIONS/);
   assert.match(index, /LES PETITES COLLECTIONS/);
   assert.match(index, /href="\/horns-1973\.html"/);
@@ -78,11 +78,26 @@ test('local links and assets on changed pages resolve in the prepared site', () 
 test('Outdoors is a second Petite, separate from permanent counts, with exact dated map assets', () => {
   assert.match(index, /href="\/outdoors-1987\.html"/);
   assert.match(index, /9 shows · August 1987/);
-  assert.match(index, /Two Petite Collections · 17 shows · 187 shows in the version 1\.12 catalog/);
-  assert.match(index, /≈558[\s\S]*HOURS OF MUSIC IN 1\.12/);
+  assert.match(index, /184 shows and about 548 hours across six collections\. The full 1\.12 catalog includes three unlisted shows \(187 total\)/);
+  assert.match(index, /≈558[\s\S]*HOURS IN THE FULL 1\.12 CATALOG/);
   const dates = [11, 12, 13, 15, 16, 18, 20, 22, 23].map(day => '1987-08-' + day);
   assert.deepEqual([...outdoors.matchAll(/datetime="([^"]+)"/g)].map(m => m[1]), dates);
   assert.deepEqual([...outdoors.matchAll(/data-card="([^"]+)"/g)].map(m => m[1]), dates.map(date => `jcards/outdoors-1987/${date}.webp`));
   assert.match(outdoors, /part of XLIIs 1\.12/);
   assert.match(outdoors, /lightbox\.showModal\(\)/);
+});
+
+test('website shelves use the signed 1.12 collection membership counts without duplicate dates', () => {
+  for (const [page, expected] of [
+    ['cornell.html', 40], ['wall-of-sound.html', 37],
+    ['young-bettys.html', 57], ['new-animal.html', 33], ['horns-1973.html', 8],
+  ]) {
+    const dates = [...read(page).matchAll(/class="show-date">([^<]+)/g)].map(match => match[1]);
+    assert.equal(dates.length, expected, page);
+    assert.equal(new Set(dates).size, expected, page);
+  }
+  assert.doesNotMatch(read('cornell.html'), /Apr (?:29|30), 1977/);
+  assert.doesNotMatch(read('young-bettys.html'), /May 7, 1972/);
+  assert.match(read('about.html'), /184 shows and about 548 hours across the six collections/);
+  assert.match(read('about.html'), /187 shows and about 558 hours/);
 });
