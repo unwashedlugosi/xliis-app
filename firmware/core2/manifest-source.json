@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "version": 2026111203,
-  "user_version": "2.84",
-  "cipher_size": 4346192,
-  "plain_size": 4346192,
-  "sha256": "fc5b4d968a76153a6fa694ad05bc69761b8c1467ea1d6cab3684efc185b8889c",
-  "md5": "ea27e59dbdbf9cfd76a747044eb4fbb0",
-  "nonce": "vLKjgTcrPdaEPinP",
-  "tag": "dbG9APsVR1gExbEAqmhwhQ==",
-  "url": "https://xliis.app/firmware/core2/releases/2026111203.enc",
-  "signature": "lgiT2Jd/3L6/7kPqxCWgJHDe3K5CDST+ALnN7WnbmsiS4/LDeTF4+7dro26/DtWzrRkiv8gMhKT9hEC/jEVmXA0AcBFgm/hqM1DO7CN6DQ15iEXrUxahQvjcYpS0AytRL/N3XmI6yfZqGAx4HO9sNnx7sVynnUrq74gw6MuXniTXaHICIfuvPYsDRc1d9Pvvhipu9mPr9toKnLYWqn8iXQwDPPZr9wS+6CIYTfn3+j4Db3ks3TQNGqK82CO4nZqenQTpevWd9e4ALe3Yk3BTL5TsHEP0t5Dw2dPuTToereJVv81P5rTx6Yz0V7LPC/81YSjYxWPLxZpBbZNQ694tYQ==",
-  "cipher_sha256": "605f03c358ce56b3ad6c2f064f03a2cc39a9988ea3ed18ae515e83f3f8ce16f9",
-  "package_signature": "jQ3i1Eal37tp93ueX1QWfJLz+EX7+gEyhNnYwFjlaubgOlzVEnn7Cq8gDXoziezlT8pRl1itoyubgwTxjlaDNbS20NvpJHjQ9Pgg2Sqgjg4nD6xshKwafLGzTN/IUb4o4N6JH8dO8mlf44Zq/L0XSorQlLX8wcfE5T4wSfyabhU745TmsD9GLeQd4ROntvPe3D1KYKCfDMJxokdPSkbu5LZX8W0dfIR0wOwnIVK6Ys/KsNiAuQ0fQdIWxg2p+tSYSg+Jr6WwOvJdE9ZZ0QilXNvpU1YhfzqSmZ/29opogiPcvqNr+KMoLQCyRoNuWqy5dKVeMDigDImtbgGwqKP9sw=="
+  "version": 2026112401,
+  "user_version": "2.85",
+  "cipher_size": 4347200,
+  "plain_size": 4347200,
+  "sha256": "fa2b3a279272c09c99ef59a7a3c4ddd6b9f6e65bdc40b00b3f536e3d23ea8796",
+  "md5": "d59b33a8d48085eed7d1212829782403",
+  "nonce": "W/reHD7Xib4X6zwV",
+  "tag": "hJHTfgCyTQs6z7NMBarKLA==",
+  "url": "https://xliis.app/firmware/core2/releases/2026112401.enc",
+  "signature": "ihrs95wmtfHK5MF0Ef1RSWg+CtnoZRFOmhggI0+8ypo52IUngWJKachMlxKCss697rOF7CRofT52YGRgPJPMbyo/E8huCc50UwvL5LB9ff4YktlDPaBrHHx1oBB3WMFX+RmtFKACvq56oVyqUZB83+w0KbwKS1Uax1Tqfy/hDA8ipaCQKBgKeyYNneYZ76MITvpPa4gte6vuiwZzlb/NzcBRq8PaPBtRlS2QKjZYv4ygg3WggK2bvt4V+ZZWd8XPMzasiNbdzIR/0qZoH0IDwUkpQ1xYiWEhFoAH+ipTDjyAe4jTWo6jiS/Bs5p+eLITGxhI3vmNpmThbsxKSWMwSQ==",
+  "cipher_sha256": "2ab14a7801cc366206da0f957a7b79919d0e4fc81b143b15bd2f4331cc1843a2",
+  "package_signature": "RM/UmffpS8yVYZbb+hMQqcJrhrZarWALtJPLhL3OVmbsc6QnuB+gtvu54YoartI14HmnTFYh1QDV0htVrXHxzjpxQu+7oKIwb1KqgVxruE0POnD8zRvYVVrlw1RIMwyXkWe5VUxSbx8VlTube3RhjUjkdI1KLGr31qRi1nk+TK2MXMnCk0mMv7yU8uAgUQ5uKU8uxZA0HSPQ5E4LC71Zw2Gi9Hgtx/uX70DPxiI4+3IDKTOgz8TaZHzMMbVnSH6Rowg3DD+HFRZge2mgpibpNRf+toMYooBoxCbCyufKU7t0+Q9cLJXJdPt/YmPH1aorzv/ZkzWefXyeB6bVv+pSuA=="
 }
