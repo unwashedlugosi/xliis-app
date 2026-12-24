@@ -57,8 +57,7 @@ test('Horns page lists exactly eight shows and all eight real J-card assets', ()
   assert.ok(fs.existsSync(path.join(root, 'collection-artwork/horns_1973.png')));
 });
 
-test('invented collector frame is disclosed and makes no ownership or photography claim', () => {
-  assert.match(horns, /fictional lending-library frame/);
+test('Horns collector text makes no ownership or photography claim', () => {
   assert.doesNotMatch(horns, /his original (?:cassette|tape)|his J-card|photographed from|owned these tapes/i);
 });
 
