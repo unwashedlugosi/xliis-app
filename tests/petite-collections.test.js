@@ -37,7 +37,7 @@ test('homepage keeps all permanent collections distinct and adds Petite Collecti
   assert.match(index, /href="\/horns-1973\.html"/);
   assert.match(index, /8 shows · September 1973/);
   assert.match(index, /MORE PETITE COLLECTIONS COMING SOON\./);
-  assert.match(index, /Permanent-collection J-cards are photographed\. Petite Collections include a landscape card for each show\./);
+  assert.match(index, /Permanent-collection cassette cases are photographed\. Petite Collections include an illustrated case for each show\./);
 });
 
 test('Horns page preserves the exact approved collection description', () => {
