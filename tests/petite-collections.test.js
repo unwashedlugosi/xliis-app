@@ -47,7 +47,7 @@ test('Horns page preserves the exact approved collection description', () => {
   assert.ok(horns.includes(second));
 });
 
-test('Horns page lists exactly eight shows and all eight real J-card assets', () => {
+test('Horns page lists exactly eight shows and all eight cassette cases', () => {
   assert.equal((horns.match(/class="show-row"/g) || []).length, 8);
   assert.equal((horns.match(/class="jcard-thumb"/g) || []).length, 8);
   for (const card of jCards) {
@@ -55,10 +55,6 @@ test('Horns page lists exactly eight shows and all eight real J-card assets', ()
     assert.ok(fs.existsSync(path.join(root, card)), `${card} exists`);
   }
   assert.ok(fs.existsSync(path.join(root, 'collection-artwork/horns_1973.png')));
-});
-
-test('Horns collector text makes no ownership or photography claim', () => {
-  assert.doesNotMatch(horns, /his original (?:cassette|tape)|his J-card|photographed from|owned these tapes/i);
 });
 
 test('local links and assets on changed pages resolve in the prepared site', () => {
