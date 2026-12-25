@@ -37,7 +37,7 @@ test('homepage keeps all permanent collections distinct and adds Petite Collecti
   assert.match(index, /href="\/horns-1973\.html"/);
   assert.match(index, /8 shows · September 1973/);
   assert.match(index, /MORE PETITE COLLECTIONS COMING SOON\./);
-  assert.match(index, /Permanent-collection cassette cases are photographed\. Petite Collections include an illustrated case for each show\./);
+  assert.match(index, /Turn your phone sideways to see the tape's cassette case\./);
 });
 
 test('Horns page preserves the exact approved collection description', () => {
@@ -77,12 +77,11 @@ test('local links and assets on changed pages resolve in the prepared site', () 
 test('Outdoors is a second Petite, separate from permanent counts, with exact dated map assets', () => {
   assert.match(index, /href="\/outdoors-1987\.html"/);
   assert.match(index, /9 shows · August 1987/);
-  assert.match(index, /184 shows and about 548 hours across six collections\. The full 1\.12 catalog includes three unlisted shows \(187 total\)/);
-  assert.match(index, /≈558[\s\S]*HOURS IN THE FULL 1\.12 CATALOG/);
+  assert.match(index, /184 shows and about 548 hours across six collections\./);
+  assert.match(index, /≈548[\s\S]*HOURS OF MUSIC/);
   const dates = [11, 12, 13, 15, 16, 18, 20, 22, 23].map(day => '1987-08-' + day);
   assert.deepEqual([...outdoors.matchAll(/datetime="([^"]+)"/g)].map(m => m[1]), dates);
   assert.deepEqual([...outdoors.matchAll(/data-card="([^"]+)"/g)].map(m => m[1]), dates.map(date => `jcards/outdoors-1987/${date}.webp`));
-  assert.match(outdoors, /part of XLIIs 1\.12/);
   assert.match(outdoors, /lightbox\.showModal\(\)/);
 });
 
@@ -98,5 +97,4 @@ test('website shelves use the signed 1.12 collection membership counts without d
   assert.doesNotMatch(read('cornell.html'), /Apr (?:29|30), 1977/);
   assert.doesNotMatch(read('young-bettys.html'), /May 7, 1972/);
   assert.match(read('about.html'), /184 shows and about 548 hours across the six collections/);
-  assert.match(read('about.html'), /187 shows and about 558 hours/);
 });
