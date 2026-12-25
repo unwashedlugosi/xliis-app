@@ -37,7 +37,7 @@ test('homepage keeps all permanent collections distinct and adds Petite Collecti
   assert.match(index, /href="\/horns-1973\.html"/);
   assert.match(index, /8 shows · September 1973/);
   assert.match(index, /MORE PETITE COLLECTIONS COMING SOON\./);
-  assert.match(index, /Turn your phone sideways to see the tape's cassette case\./);
+  assert.match(index, /Every cassette case has been photographed and is in the app\./);
 });
 
 test('Horns page preserves the exact approved collection description', () => {
